@@ -27,3 +27,5 @@ Then remove the `todo` highlight: `sed -i 's|<span class="todo">\([^<]*\)</span>
 ## Hidden until details exist
 
 The company section (index.html, fi/index.html), the footer company line and the Controller section (privacy.html, fi/tietosuoja.html) are wrapped in `<!-- HIDDEN ... -->` comments. After filling placeholders, remove those comment wrappers, then remove the wrappers.
+
+Cache: GitHub Pages caches files ~10 min. After changing `styles.css`, bump the `?v=` value in all four HTML files.
