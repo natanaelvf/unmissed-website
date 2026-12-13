@@ -102,3 +102,6 @@ dl.company dd{margin:0}
  .btn-ghost{margin:12px 0 0}
  .phone{width:280px}
 }
+.cta-mail{font-size:15px;margin-top:16px!important}
+.cta-mail a{color:#fff}
+.site-header nav a.lang{border:1px solid #3A4A63;border-radius:8px;padding:6px 10px}

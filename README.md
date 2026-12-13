@@ -1,6 +1,6 @@
 # unmissed.info website
 
-Static site (no build). Files: `index.html`, `privacy.html`, `styles.css`, `assets/`, `CNAME`.
+Static site (no build). English at `/` (`index.html`, `privacy.html`), Finnish at `/fi/` (`index.html`, `tietosuoja.html`). Shared `styles.css`, `assets/`, `CNAME`. Keep both languages in sync when editing.
 
 ## Fill in business details
 
@@ -14,11 +14,11 @@ sed -i \
   -e 's|__ADDRESS__|Street 1, 00100 Helsinki, Finland|g' \
   -e 's|__EMAIL__|info@unmissed.info|g' \
   -e 's|__PHONE__|+358 ...|g' \
-  index.html privacy.html
-grep -n '__' index.html privacy.html   # must print nothing
+  index.html privacy.html fi/index.html fi/tietosuoja.html
+grep -n '__' index.html privacy.html fi/index.html fi/tietosuoja.html   # must print nothing
 ```
 
-Then remove the `todo` highlight: `sed -i 's|<span class="todo">\([^<]*\)</span>|\1|g' index.html privacy.html`.
+Then remove the `todo` highlight: `sed -i 's|<span class="todo">\([^<]*\)</span>|\1|g' index.html privacy.html fi/index.html fi/tietosuoja.html`.
 
 ## Preview
 
@@ -26,4 +26,4 @@ Then remove the `todo` highlight: `sed -i 's|<span class="todo">\([^<]*\)</span>
 
 ## Hidden until details exist
 
-The Contact section (index.html), the footer company line and the Controller section (privacy.html) are wrapped in `<!-- HIDDEN ... -->` comments. After filling placeholders, remove those comment wrappers, restore the `Contact` nav link / `Contact us` button, and the rights-section email in privacy.html.
+The company section (index.html, fi/index.html), the footer company line and the Controller section (privacy.html, fi/tietosuoja.html) are wrapped in `<!-- HIDDEN ... -->` comments. After filling placeholders, remove those comment wrappers, then remove the wrappers.
