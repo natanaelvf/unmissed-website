@@ -1,6 +1,6 @@
 # unmissed.info website
 
-Static site (no build). English at `/` (`index.html`, `privacy.html`), Finnish at `/fi/` (`index.html`, `tietosuoja.html`). Shared `styles.css`, `assets/`, `CNAME`. Keep both languages in sync when editing.
+Static site (no build). Finnish at `/` (`index.html`, `tietosuoja.html`), English at `/en/` (`index.html`, `privacy.html`). `/fi/*` and `/privacy.html` are meta-refresh redirects for old links. Shared `styles.css`, `assets/`, `CNAME`. Keep both languages in sync.
 
 ## Fill in business details
 
@@ -14,11 +14,11 @@ sed -i \
   -e 's|__ADDRESS__|Street 1, 00100 Helsinki, Finland|g' \
   -e 's|__EMAIL__|info@unmissed.info|g' \
   -e 's|__PHONE__|+358 ...|g' \
-  index.html privacy.html fi/index.html fi/tietosuoja.html
-grep -n '__' index.html privacy.html fi/index.html fi/tietosuoja.html   # must print nothing
+  index.html tietosuoja.html en/index.html en/privacy.html
+grep -n '__' index.html tietosuoja.html en/index.html en/privacy.html   # must print nothing
 ```
 
-Then remove the `todo` highlight: `sed -i 's|<span class="todo">\([^<]*\)</span>|\1|g' index.html privacy.html fi/index.html fi/tietosuoja.html`.
+Then remove the `todo` highlight: `sed -i 's|<span class="todo">\([^<]*\)</span>|\1|g' index.html tietosuoja.html en/index.html en/privacy.html`.
 
 ## Preview
 
@@ -26,6 +26,6 @@ Then remove the `todo` highlight: `sed -i 's|<span class="todo">\([^<]*\)</span>
 
 ## Hidden until details exist
 
-The company section (index.html, fi/index.html), the footer company line and the Controller section (privacy.html, fi/tietosuoja.html) are wrapped in `<!-- HIDDEN ... -->` comments. After filling placeholders, remove those comment wrappers, then remove the wrappers.
+The company section (index.html, en/index.html), the footer company line and the Controller section (tietosuoja.html, en/privacy.html) are wrapped in `<!-- HIDDEN ... -->` comments. After filling placeholders, remove those comment wrappers.
 
 Cache: GitHub Pages caches files ~10 min. After changing `styles.css`, bump the `?v=` value in all four HTML files.
