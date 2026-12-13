@@ -23,3 +23,7 @@ Then remove the `todo` highlight: `sed -i 's|<span class="todo">\([^<]*\)</span>
 ## Preview
 
 `python3 -m http.server 8000` then open http://localhost:8000.
+
+## Hidden until details exist
+
+The Contact section (index.html), the footer company line and the Controller section (privacy.html) are wrapped in `<!-- HIDDEN ... -->` comments. After filling placeholders, remove those comment wrappers, restore the `Contact` nav link / `Contact us` button, and the rights-section email in privacy.html.
